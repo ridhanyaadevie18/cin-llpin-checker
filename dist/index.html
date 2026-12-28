@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check and decode Indian CIN and LLPIN identifiers in batches, with precise validation errors.">
+  <meta name="theme-color" content="#102d39">
+  <title>CIN &amp; LLPIN Checker | Registry Lens</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to checker</a>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="./" aria-label="Registry Lens home"><span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span><span>Registry<span class="brand-accent">Lens</span><small>INDIA · ENTITY IDENTIFIERS</small></span></a>
+    <nav aria-label="Primary"><a href="#checker">Checker</a><a href="#format-guide">Format guide</a><a href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/findCinFinalSingleCom.html" target="_blank" rel="noopener noreferrer">MCA lookup</a></nav>
+  </div>
+</header>
+<main id="main" class="container">
+  <section class="intro">
+    <div><p class="eyebrow">BUSINESS REGISTRY TOOLS</p><h1>CIN &amp; LLPIN checker</h1><p class="lead">Validate a list of Indian company and LLP identifiers, decode their details, and spot formatting errors in seconds.</p></div>
+    <div class="privacy"><span class="lock" aria-hidden="true">✓</span><div><strong>Private by design</strong><small>Identifiers stay in your browser.</small></div></div>
+  </section>
+  <div class="workspace">
+    <section id="checker" class="panel checker-panel" aria-labelledby="input-heading">
+      <div class="panel-title"><div><h2 id="input-heading">Enter identifiers</h2><p>Paste one CIN or LLPIN per line. You can mix both.</p></div><button class="text-button" type="button" id="sample">Try sample</button></div>
+      <form id="check-form" novalidate>
+        <label for="identifiers" class="field-label">CIN / LLPIN list</label>
+        <textarea id="identifiers" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="input-help" placeholder="L17110MH1973PLC019786&#10;U62013MH2023PTC411571&#10;AAA-1234"></textarea>
+        <div class="input-meta"><span id="input-help">One per line · max 5,000 entries</span><span id="count">0 entries</span></div>
+        <p id="input-error" class="error-box" role="alert" hidden></p>
+        <div class="form-actions"><button type="submit" class="primary" id="validate"><span class="checkmark" aria-hidden="true">✓</span> Validate identifiers</button><button type="button" class="secondary" id="clear">Clear</button><label class="upload" for="file">Import .txt</label><input id="file" type="file" accept=".txt,text/plain" class="file-input" aria-label="Import text file"></div>
+        <p class="file-status" id="file-status" role="status" hidden></p>
+      </form>
+    </section>
+    <aside class="panel reference" aria-labelledby="quick-heading"><h2 id="quick-heading">What we check</h2>
+      <div class="ref-item"><div class="ref-icon">C</div><div><h3>Company (CIN)</h3><p>21 characters, six segments</p><code>U12345TN2024PTC123456</code></div></div>
+      <div class="ref-item"><div class="ref-icon llp-icon">L</div><div><h3>Partnership (LLPIN)</h3><p>3 letters, hyphen, 4 digits</p><code>AAA-1234</code></div></div>
+      <div class="notice"><span aria-hidden="true">ⓘ</span><div><strong>Format, not registry status</strong><p>A valid pattern does not prove an entity exists or is active. Confirm official records on MCA.</p></div></div>
+      <a class="text-link" href="#format-guide">Explore identifier formats</a>
+    </aside>
+  </div>
+  <section class="results-section" id="results" aria-labelledby="results-heading">
+    <div class="results-title"><div><h2 id="results-heading">Validation results</h2><p id="results-sub">Your decoded identifiers will appear here.</p></div><button id="export" type="button" class="secondary export" disabled>Export CSV</button></div>
+    <div class="empty panel" id="empty"><div class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></div><h3>No results yet</h3><p>Add identifiers above and select Validate identifiers to get started.</p></div>
+    <div id="result-content" hidden>
+      <div class="metrics" aria-label="Batch summary" id="metrics"></div>
+      <div class="panel result-panel">
+        <div class="result-toolbar"><div class="tabs" role="group" aria-label="Filter validation results"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="valid" aria-pressed="false">Valid</button><button type="button" data-filter="invalid" aria-pressed="false">Invalid</button><button type="button" data-filter="duplicate" aria-pressed="false">Duplicates</button></div><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search results" aria-label="Search results"></label></div>
+        <div id="stale" class="stale" role="status" hidden>Input changed. Validate again to refresh these results.</div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Line / identifier</th><th scope="col">Status</th><th scope="col">Entity</th><th scope="col">Listing</th><th scope="col">State</th><th scope="col">Year</th><th scope="col">Company type</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div id="no-matches" class="no-matches" hidden>No rows match your filter or search.</div>
+        <div class="pagination"><span id="page-info" aria-live="polite"></span><div><button id="prev" class="secondary" type="button">Previous</button><button id="next" class="secondary" type="button">Next</button></div></div>
+      </div>
+      <p class="results-foot">Valid means structurally valid under the documented checks. Company details are decoded from the identifier, not fetched from MCA.</p>
+    </div>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+  <section id="format-guide" class="guide" aria-labelledby="guide-heading">
+    <div class="results-title"><div><h2 id="guide-heading">Understand the format</h2><p>Each CIN segment tells you something different.</p></div></div>
+    <div class="panel guide-panel"><div class="guide-top"><div><h3>Corporate Identity Number</h3><p>Example from MCA metadata (21 characters)</p></div><span class="chip">CIN</span></div>
+      <div class="segments" aria-label="Six CIN segments">
+        <div><code>U</code><strong>Listing</strong><small>Unlisted</small></div><div><code>74140</code><strong>Industry</strong><small>NIC code</small></div><div><code>DL</code><strong>State</strong><small>Delhi</small></div><div><code>2020</code><strong>Year</strong><small>Incorporation</small></div><div><code>PTC</code><strong>Type</strong><small>Private limited</small></div><div><code>123456</code><strong>Registration</strong><small>ROC number</small></div>
+      </div>
+      <div class="guide-divider"></div>
+      <div class="guide-top"><div><h3>Limited Liability Partnership Identification Number</h3><p>LLPIN does not encode listing status, state or year.</p></div><span class="chip">LLPIN</span></div><div class="llp-segments"><code>AAA</code><span>-</span><code>1234</code><span class="llp-label">Letter series · hyphen · sequence</span></div>
+      <details class="sources"><summary>Sources and validation policy</summary><p>Checks follow the published CIN structure, MCA LLP examples, and a maintained reference for state and ownership codes. Historical codes are retained. Year range 1800 to the current year is an explicit plausibility rule. Unknown code values need review against MCA; NIC and registration numbers are checked for shape, not allocation.</p><ul><li><a href="https://www.mcacdm.nic.in/docs/metadata.pdf" target="_blank" rel="noopener noreferrer">MCA Corporate Data Management metadata</a></li><li><a href="https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/asi_manual_2022-23.pdf" target="_blank" rel="noopener noreferrer">Official Annual Survey of Industries manual — CIN ownership codes</a></li><li><a href="https://www.mca.gov.in/content/dam/mca/pdf/Revised-Filing-Steps-and-FAQs-of-Form-3-LLP-20230607.pdf" target="_blank" rel="noopener noreferrer">MCA Form 3 LLP guidance</a></li><li><a href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/find-llpin.html" target="_blank" rel="noopener noreferrer">Official LLPIN lookup</a></li></ul></details>
+    </div>
+  </section>
+</main>
+<footer><div class="footer-inner"><span><strong>RegistryLens</strong> · Independent format-checking demo</span><span>Built for the FileSure AI Builder take-home project · <a href="https://github.com/ridhanyaadevie18/cin-llpin-checker" target="_blank" rel="noopener noreferrer">Source code</a></span></div></footer>
+</body>
+</html>
